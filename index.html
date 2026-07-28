@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Manacá | Cafés especiais e brunch em São Bernardo do Campo</title>
+  <meta name="description" content="Cafés especiais, café da manhã, brunch e doces artesanais no Jardim do Mar, em São Bernardo do Campo. Consulte o cardápio e faça seu pedido pelo WhatsApp.">
+  <meta name="theme-color" content="#F8F2EB">
+  <meta property="og:title" content="Café Manacá | Cafés especiais e brunch em São Bernardo do Campo">
+  <meta property="og:description" content="Um café de bairro para começar o dia, fazer uma pausa e aproveitar o fim da tarde. Pedidos pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1200&q=82">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23B98567'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:wght@500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --marca:#B98567;
+      --marca-escura:#96674F;
+      --marca-clara:#E8C8B5;
+      --sage:#96A17D;
+      --sage-clara:#DDE2CF;
+      --papel:#FBF8F4;
+      --papel-2:#F4EDE5;
+      --espresso:#35271F;
+      --tinta:#3C3029;
+      --tinta-suave:#74665D;
+      --borda:#E6D9CD;
+      --branco:#FFFFFF;
+      --sombra:0 18px 50px rgba(67,47,36,.10);
+      --sombra-leve:0 10px 28px rgba(67,47,36,.08);
+      --raio:22px;
+    }
+
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      color:var(--tinta);
+      background:var(--papel);
+      font-family:'Ubuntu',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      font-size:1rem;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+        radial-gradient(circle at 10% 8%,rgba(185,133,103,.08),transparent 30%),
+        radial-gradient(circle at 88% 18%,rgba(150,161,125,.10),transparent 28%),
+        var(--papel);
+    }
+    img{display:block;width:100%;height:auto}
+    a{color:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.12;color:var(--espresso)}
+    h1{font-size:clamp(2.65rem,7vw,5.2rem);letter-spacing:-.035em}
+    h2{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.025em}
+    h3{font-size:1.28rem}
+    p{max-width:64ch}
+    :focus-visible{outline:3px solid var(--marca);outline-offset:4px;border-radius:6px}
+
+    .conteudo{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .secao{padding:72px 0}
+    .secao-suave{background:var(--papel-2)}
+    .script{font-family:'Caveat',cursive;font-weight:600}
+    .sobrescrito{font-family:'Caveat',cursive;font-size:2rem;line-height:1;color:var(--marca);margin-bottom:8px}
+    .intro{margin-top:14px;color:var(--tinta-suave);font-size:1.06rem}
+    .central{text-align:center;margin-inline:auto}
+    .central p{margin-inline:auto}
+
+    .btn{
+      min-height:50px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 24px;
+      border:1px solid transparent;
+      border-radius:999px;
+      text-decoration:none;
+      font:700 1rem 'Ubuntu',sans-serif;
+      cursor:pointer;
+      transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(53,39,31,.14)}
+    .btn-principal{background:var(--espresso);color:#fff}
+    .btn-principal:hover{background:#49372D}
+    .btn-marca{background:var(--marca);color:#fff}
+    .btn-marca:hover{background:var(--marca-escura)}
+    .btn-claro{background:#fff;color:var(--espresso)}
+    .btn-claro:hover{background:#FFF8F1}
+    .btn-vazado{border-color:var(--borda);background:rgba(255,255,255,.52);color:var(--espresso)}
+    .btn-vazado:hover{border-color:var(--marca);background:#fff}
+    .link-seta{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--marca-escura);font-weight:700;text-decoration:none}
+    .link-seta:hover{text-decoration:underline}
+
+    /* Entrada suave: somente opacity e transform, sem deslocamento de layout. */
+    html.js .revela{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 70ms)}
+    html.js .revela.visivel{opacity:1;transform:none}
+    html.js .hero .revela{opacity:0;transform:translateY(14px);transition-duration:.6s}
+    html.js body.carregado .hero .revela{opacity:1;transform:none}
+
+    /* Cabeçalho */
+    .topo{
+      position:fixed;
+      inset:0 0 auto;
+      z-index:50;
+      border-bottom:1px solid transparent;
+      transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease;
+    }
+    .topo.rolou{background:rgba(251,248,244,.88);border-color:rgba(230,217,205,.78);box-shadow:0 8px 28px rgba(53,39,31,.06);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+    .topo-linha{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--espresso);white-space:nowrap}
+    .logo-marca{width:38px;height:38px;display:grid;place-items:center;border-radius:50% 50% 46% 54%;background:var(--marca);color:#fff;box-shadow:0 8px 18px rgba(185,133,103,.22)}
+    .nav{display:none;align-items:center;gap:28px}
+    .nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500;color:var(--tinta)}
+    .nav a:hover{color:var(--marca-escura)}
+    .topo .btn{padding:10px 18px;min-height:46px}
+    .texto-zap{display:none}
+
+    /* Hero */
+    .hero{position:relative;min-height:760px;padding:118px 0 72px;display:flex;align-items:center;overflow:hidden}
+    .hero::after{content:"";position:absolute;right:-140px;top:80px;width:420px;height:420px;border:1px solid rgba(185,133,103,.16);border-radius:48% 52% 45% 55%;transform:rotate(18deg);pointer-events:none}
+    .hero-grade{position:relative;z-index:1;display:grid;align-items:center;gap:44px}
+    .hero-frase{font-size:2.35rem;color:var(--marca);margin-bottom:8px}
+    .hero h1 em{font-style:normal;color:var(--marca-escura)}
+    .hero-apoio{margin-top:22px;color:var(--tinta-suave);font-size:1.12rem}
+    .hero-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
+    .hero-selos{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    .mini-selo{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--borda);border-radius:999px;background:rgba(255,255,255,.58);font-size:.9rem;color:var(--tinta-suave)}
+    .mini-selo svg{color:var(--marca);flex:none}
+    .hero-midia{position:relative;max-width:500px;margin-inline:auto}
+    .hero-foto{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:230px 230px 28px 28px;box-shadow:var(--sombra)}
+    .hero-foto img{height:100%;object-fit:cover;object-position:center}
+    .hero-foto::after{content:"";position:absolute;inset:13px;border:1.5px solid rgba(255,255,255,.62);border-radius:218px 218px 19px 19px;pointer-events:none}
+    .cartao-horario{position:absolute;right:-10px;top:36px;width:min(220px,54%);padding:16px;border-radius:18px;background:rgba(255,255,255,.91);backdrop-filter:blur(10px);box-shadow:var(--sombra-leve);border:1px solid rgba(255,255,255,.75)}
+    .cartao-horario strong{display:block;color:var(--espresso)}
+    .cartao-horario span{font-size:.9rem;color:var(--tinta-suave)}
+
+    /* Faixa rápida */
+    .faixa-info{border-block:1px solid var(--borda);background:rgba(255,255,255,.48)}
+    .faixa-info-grade{display:grid;gap:0}
+    .info-item{display:flex;align-items:center;gap:14px;padding:22px 0;border-bottom:1px solid var(--borda)}
+    .info-item:last-child{border-bottom:0}
+    .info-icone{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:var(--papel-2);color:var(--marca-escura);flex:none}
+    .info-item strong{display:block;color:var(--espresso)}
+    .info-item span{display:block;color:var(--tinta-suave);font-size:.92rem}
+
+    /* Produtos com fotos */
+    .grade-produtos{display:grid;gap:22px;margin-top:42px}
+    .produto{overflow:hidden;background:#fff;border:1px solid var(--borda);border-radius:var(--raio);box-shadow:0 8px 24px rgba(53,39,31,.05);transition:transform .25s ease,box-shadow .25s ease}
+    .produto:hover{transform:translateY(-4px);box-shadow:var(--sombra-leve)}
+    .produto-foto{aspect-ratio:4/3;overflow:hidden;background:var(--papel-2)}
+    .produto-foto img{height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+    .produto:hover img{transform:scale(1.035)}
+    .produto-corpo{padding:21px}
+    .produto-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+    .produto h3{font-size:1.25rem}
+    .preco{color:var(--marca-escura);font-weight:700;white-space:nowrap}
+    .produto p{margin-top:7px;color:var(--tinta-suave);font-size:.95rem}
+    .produto-tag{display:inline-flex;margin-top:14px;padding:5px 10px;border-radius:999px;background:var(--sage-clara);color:#536044;font-size:.78rem;font-weight:700}
+
+    /* Cardápio por horário, inspirado na estrutura enviada */
+    .periodos{display:grid;gap:20px;margin-top:42px}
+    .periodo{padding:27px 24px;border:1px solid var(--borda);border-radius:18px;background:rgba(255,255,255,.68);box-shadow:0 8px 24px rgba(53,39,31,.04)}
+    .periodo-titulo{display:flex;align-items:center;gap:11px;color:var(--marca-escura);font-family:'Ubuntu',sans-serif;font-size:1.15rem;font-weight:700;padding-bottom:16px;border-bottom:2px solid rgba(185,133,103,.55)}
+    .periodo-titulo svg{flex:none}
+    .periodo-lista{list-style:none;margin-top:10px}
+    .periodo-lista li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:13px 0;border-bottom:1px dotted #DCCCBF}
+    .periodo-lista li:last-child{border-bottom:0}
+    .periodo-lista .nome{font-weight:500;color:var(--tinta)}
+    .pontilhado{height:1px;border-top:2px dotted #E4D5CA;min-width:10px}
+    .periodo-lista .valor{color:var(--tinta-suave);white-space:nowrap;font-size:.94rem}
+    .periodo-hora{display:block;margin-top:14px;color:var(--tinta-suave);font-size:.88rem}
+
+    /* Experiência */
+    .duas-colunas{display:grid;gap:38px;align-items:center}
+    .foto-experiencia{position:relative;aspect-ratio:5/4;overflow:hidden;border-radius:28px;box-shadow:var(--sombra)}
+    .foto-experiencia img{height:100%;object-fit:cover}
+    .foto-experiencia::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.58);border-radius:19px}
+    .lista-check{list-style:none;display:grid;gap:13px;margin-top:24px}
+    .lista-check li{display:flex;align-items:flex-start;gap:12px}
+    .check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--sage-clara);color:#586448;flex:none;margin-top:2px}
+
+    /* Grãos para venda */
+    .faixa-graos{position:relative;overflow:hidden;background:var(--espresso);color:#F7EEE8}
+    .faixa-graos::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,rgba(185,133,103,.25),transparent 32%),radial-gradient(circle at 88% 90%,rgba(150,161,125,.17),transparent 31%)}
+    .graos-conteudo{position:relative;padding:72px 0}
+    .graos-topo{max-width:720px}
+    .faixa-graos h2{color:#fff}
+    .faixa-graos .sobrescrito{color:var(--marca-clara)}
+    .faixa-graos .graos-intro{color:#DCCDC3;margin-top:16px}
+    .graos-opcoes{display:grid;gap:18px;margin-top:36px}
+    .grao-card{display:flex;flex-direction:column;min-height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.065);box-shadow:0 18px 42px rgba(0,0,0,.12);backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+    .grao-card:hover{transform:translateY(-4px);border-color:rgba(225,177,148,.48);background:rgba(255,255,255,.09)}
+    .grao-foto{aspect-ratio:4/3;overflow:hidden;background:rgba(255,255,255,.04)}
+    .grao-foto img{height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+    .grao-card:hover .grao-foto img{transform:scale(1.03)}
+    .grao-card-corpo{display:flex;flex-direction:column;flex:1;padding:24px}
+    .grao-card-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+    .grao-card h3{color:#fff;font-size:1.28rem}
+    .grao-origem{display:block;margin-top:4px;color:var(--marca-clara);font-size:.86rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .grao-preco{color:#fff;font-weight:700;white-space:nowrap}
+    .grao-card p{color:#DCCDC3;margin-top:14px;font-size:.94rem}
+    .grao-detalhes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;margin-bottom:28px}
+    .grao-detalhes span{display:inline-flex;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.09);color:#F7EEE8;font-size:.78rem}
+    .grao-card .btn{width:100%;margin-top:auto;padding-top:13px;padding-bottom:13px}
+
+    /* Motivos */
+    .motivos{display:grid;gap:18px;margin-top:42px}
+    .motivo{padding:25px;border:1px solid var(--borda);border-radius:18px;background:rgba(255,255,255,.65)}
+    .motivo-num{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:var(--marca-clara);color:var(--marca-escura);font-family:'Playfair Display',serif;font-size:1.28rem;font-weight:700;margin-bottom:16px}
+    .motivo p{color:var(--tinta-suave);margin-top:8px}
+
+    /* Contato */
+    .contato-grade{display:grid;gap:22px;margin-top:40px}
+    .contato-card{padding:27px;border:1px solid var(--borda);border-radius:20px;background:#fff;box-shadow:0 8px 25px rgba(53,39,31,.05)}
+    .contato-card h3{display:flex;align-items:center;gap:10px}
+    .contato-card h3 svg{color:var(--marca);flex:none}
+    .horarios{list-style:none;margin-top:17px}
+    .horarios li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--borda)}
+    .horarios li:last-child{border-bottom:0}
+    .horarios strong{font-weight:500}
+    address{font-style:normal;color:var(--tinta-suave);margin-top:17px}
+    .contato-card .btn{margin-top:19px}
+
+    /* CTA e rodapé */
+    .cta{background:var(--marca);color:#fff}
+    .cta-grade{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+    .cta h2{color:#fff}
+    .cta .sobrescrito{color:#FFF0E6}
+    .cta p{margin-top:9px;color:#FFF0E9}
+    .rodape{padding:58px 0 30px;background:var(--espresso);color:#F5EDE7}
+    .rodape-grade{display:grid;gap:34px}
+    .rodape .logo{color:#fff}
+    .rodape p{color:#CDBFB5;font-size:.94rem;margin-top:12px}
+    .rodape-titulo{font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:.8rem;color:var(--marca-clara)!important;margin:0 0 9px!important}
+    .rodape ul{list-style:none}
+    .rodape a{display:inline-flex;min-height:40px;align-items:center;gap:8px;color:#F5EDE7;text-decoration:none;font-size:.94rem}
+    .rodape a:hover{text-decoration:underline;color:#fff}
+    .rodape-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.13)}
+    .creditos{font-size:.78rem!important;color:#AFA199!important;max-width:70ch}
+
+    .zap-flutuante{position:fixed;right:17px;bottom:17px;z-index:55;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--marca);color:#fff;box-shadow:0 10px 28px rgba(53,39,31,.28);transition:transform .2s ease,background-color .2s ease}
+    .zap-flutuante:hover{transform:translateY(-3px);background:var(--marca-escura)}
+
+    @media (min-width:560px){
+      .texto-zap{display:inline}
+      .grade-produtos{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (min-width:760px){
+      .secao{padding:92px 0}
+      .faixa-info-grade{grid-template-columns:repeat(3,1fr)}
+      .info-item{padding:25px 24px;border-bottom:0;border-right:1px solid var(--borda)}
+      .info-item:first-child{padding-left:0}
+      .info-item:last-child{border-right:0;padding-right:0}
+      .periodos{grid-template-columns:repeat(3,1fr)}
+      .motivos{grid-template-columns:repeat(3,1fr)}
+      .contato-grade{grid-template-columns:1fr 1fr}
+      .rodape-grade{grid-template-columns:1.45fr 1fr 1fr}
+    }
+    @media (min-width:900px){
+      .nav{display:flex}
+      .hero-grade{grid-template-columns:1.02fr .98fr;gap:70px}
+      .duas-colunas{grid-template-columns:1fr 1fr;gap:62px}
+      .graos-opcoes{grid-template-columns:repeat(3,1fr)}
+      .grade-produtos{grid-template-columns:repeat(4,1fr)}
+    }
+    @media (max-width:480px){
+      .conteudo{width:min(100% - 28px,1160px)}
+      .topo-linha{min-height:70px}
+      .logo{font-size:1.14rem}
+      .logo-marca{width:34px;height:34px}
+      .topo .btn{padding:9px 13px;font-size:.88rem}
+      .hero{padding-top:100px;min-height:auto}
+      .hero-frase{font-size:2rem}
+      .cartao-horario{right:-4px;top:22px}
+      .periodo-lista li{grid-template-columns:1fr auto}
+      .pontilhado{display:none}
+      .horarios li{display:block}
+      .horarios span{display:block;color:var(--tinta-suave);margin-top:2px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      html.js .revela,html.js .hero .revela{opacity:1!important;transform:none!important}
+    }
+  </style>
+</head>
+<body>
+  <header class="topo" id="topo">
+    <div class="conteudo topo-linha">
+      <a class="logo" href="#inicio" aria-label="Café Manacá, voltar ao início">
+        <span class="logo-marca" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.6a2.5 2.5 0 0 1 0 5H16"/><path d="M8 4c-.8.8-.8 1.6 0 2.4M12 4c-.8.8-.8 1.6 0 2.4"/></svg>
+        </span>
+        Café Manacá
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#destaques">Destaques</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn btn-principal" href="https://wa.me/5511949651772?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Caf%C3%A9%20Manac%C3%A1%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        Pedir<span class="texto-zap"> no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="conteudo hero-grade">
+        <div>
+          <p class="hero-frase script revela" style="--i:0">Seu café, no seu tempo</p>
+          <h1 class="revela" style="--i:1">Sabores para deixar o dia <em>mais leve</em></h1>
+          <p class="hero-apoio revela" style="--i:2">Cafés especiais, brunch, doces artesanais e opções rápidas no Jardim do Mar, em São Bernardo do Campo. Para sentar com calma ou pedir e retirar.</p>
+          <div class="hero-botoes revela" style="--i:3">
+            <a class="btn btn-principal" href="https://wa.me/5511949651772?text=Ol%C3%A1!%20Quero%20conhecer%20o%20card%C3%A1pio%20do%20Caf%C3%A9%20Manac%C3%A1." target="_blank" rel="noopener noreferrer">Ver cardápio no WhatsApp</a>
+            <a class="link-seta" href="#cardapio">Explorar destaques
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="hero-selos revela" style="--i:4">
+            <span class="mini-selo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Grãos selecionados</span>
+            <span class="mini-selo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Preparo na hora</span>
+            <span class="mini-selo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Retirada rápida</span>
+          </div>
+        </div>
+
+        <div class="hero-midia revela" style="--i:4">
+          <div class="hero-foto">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Barista preparando um café com leite e desenho na espuma" width="1200" height="800" fetchpriority="high" decoding="async">
+          </div>
+          <div class="cartao-horario">
+            <strong>Aberto hoje</strong>
+            <span>7h às 20h · Jardim do Mar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa-info" aria-label="Informações rápidas">
+      <div class="conteudo faixa-info-grade">
+        <div class="info-item revela" style="--i:0">
+          <span class="info-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><strong>Do começo ao fim do dia</strong><span>Café da manhã, brunch e café da tarde</span></div>
+        </div>
+        <div class="info-item revela" style="--i:1">
+          <span class="info-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><strong>Atendimento regional</strong><span>Jardim do Mar · São Bernardo do Campo</span></div>
+        </div>
+        <div class="info-item revela" style="--i:2">
+          <span class="info-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+          <div><strong>Pedido pelo WhatsApp</strong><span>Escolha, confirme e retire sem fila</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="destaques">
+      <div class="conteudo">
+        <div class="central">
+          <p class="sobrescrito revela" style="--i:0">Mais pedidos</p>
+          <h2 class="revela" style="--i:1">Destaques que combinam com qualquer pausa</h2>
+          <p class="intro revela" style="--i:2">Uma seleção de produtos com valores pensados para uma cafeteria de bairro na região do ABC.</p>
+        </div>
+
+        <div class="grade-produtos">
+          <article class="produto revela" style="--i:0">
+            <div class="produto-foto"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Cappuccino cremoso sendo finalizado pelo barista" width="800" height="600" loading="lazy" decoding="async"></div>
+            <div class="produto-corpo">
+              <div class="produto-topo"><h3>Cappuccino Manacá</h3><span class="preco">R$ 14,90</span></div>
+              <p>Espresso, leite vaporizado, cacau e um toque de canela.</p>
+              <span class="produto-tag">Favorito da casa</span>
+            </div>
+          </article>
+
+          <article class="produto revela" style="--i:1">
+            <div class="produto-foto"><img src="https://images.unsplash.com/photo-1767034243242-df12687b3afa?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Toast com avocado, ovos mexidos e salada fresca" width="800" height="600" loading="lazy" decoding="async"></div>
+            <div class="produto-corpo">
+              <div class="produto-topo"><h3>Toast do Jardim</h3><span class="preco">R$ 27,90</span></div>
+              <p>Pão artesanal, avocado, ovos cremosos e folhas frescas.</p>
+              <span class="produto-tag">Brunch</span>
+            </div>
+          </article>
+
+          <article class="produto revela" style="--i:2">
+            <div class="produto-foto"><img src="https://images.unsplash.com/photo-1572255729678-7e9ba5f3024c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Fatia de bolo acompanhada de café" width="800" height="600" loading="lazy" decoding="async"></div>
+            <div class="produto-corpo">
+              <div class="produto-topo"><h3>Bolo do dia</h3><span class="preco">R$ 15,90</span></div>
+              <p>Fatia generosa de produção artesanal. Consulte o sabor.</p>
+              <span class="produto-tag">Café da tarde</span>
+            </div>
+          </article>
+
+          <article class="produto revela" style="--i:3">
+            <div class="produto-foto"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Café especial servido em xícara sobre mesa de madeira" width="800" height="600" loading="lazy" decoding="async"></div>
+            <div class="produto-corpo">
+              <div class="produto-topo"><h3>Coado especial</h3><span class="preco">R$ 9,90</span></div>
+              <p>Grão do mês preparado no método V60 ou filtrado tradicional.</p>
+              <span class="produto-tag">Grão selecionado</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-suave" id="cardapio">
+      <div class="conteudo">
+        <div>
+          <p class="sobrescrito revela" style="--i:0">Destaques do cardápio</p>
+          <h2 class="revela" style="--i:1">Uma escolha para cada horário do dia</h2>
+          <p class="intro revela" style="--i:2">A seleção muda ao longo do dia para manter os produtos frescos e facilitar a escolha.</p>
+        </div>
+
+        <div class="periodos">
+          <article class="periodo revela" style="--i:0">
+            <h3 class="periodo-titulo">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11h11v4a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 15z"/><path d="M16 12h1.6a2.4 2.4 0 0 1 0 4.8H16"/><path d="M8 4c-.7.7-.7 1.4 0 2.1M12 4c-.7.7-.7 1.4 0 2.1"/></svg>
+              Comece cedo
+            </h3>
+            <ul class="periodo-lista">
+              <li><span class="nome">Coado da casa</span><span class="pontilhado"></span><span class="valor">R$ 9,90</span></li>
+              <li><span class="nome">Pão na chapa</span><span class="pontilhado"></span><span class="valor">R$ 12,90</span></li>
+              <li><span class="nome">Combo espresso + pão de queijo</span><span class="pontilhado"></span><span class="valor">R$ 16,90</span></li>
+              <li><span class="nome">Croissant de queijo</span><span class="pontilhado"></span><span class="valor">R$ 15,90</span></li>
+            </ul>
+            <span class="periodo-hora">Disponível das 7h às 11h</span>
+          </article>
+
+          <article class="periodo revela" style="--i:1">
+            <h3 class="periodo-titulo">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15h18v1a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 15c0-3 1-4 1-6M12 15c0-3 1-4 1-6M18 15c0-3 1-4 1-6"/></svg>
+              Brunch e almoço leve
+            </h3>
+            <ul class="periodo-lista">
+              <li><span class="nome">Ovos cremosos com toast</span><span class="pontilhado"></span><span class="valor">R$ 24,90</span></li>
+              <li><span class="nome">Toast do Jardim</span><span class="pontilhado"></span><span class="valor">R$ 27,90</span></li>
+              <li><span class="nome">Tapioca caprese</span><span class="pontilhado"></span><span class="valor">R$ 22,90</span></li>
+              <li><span class="nome">Brunch para dois</span><span class="pontilhado"></span><span class="valor">R$ 84,90</span></li>
+            </ul>
+            <span class="periodo-hora">Disponível das 10h às 15h</span>
+          </article>
+
+          <article class="periodo revela" style="--i:2">
+            <h3 class="periodo-titulo">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+              Café da tarde
+            </h3>
+            <ul class="periodo-lista">
+              <li><span class="nome">Bolo de cenoura com brigadeiro</span><span class="pontilhado"></span><span class="valor">R$ 15,90</span></li>
+              <li><span class="nome">Torta de banana</span><span class="pontilhado"></span><span class="valor">R$ 16,90</span></li>
+              <li><span class="nome">Pão de mel artesanal</span><span class="pontilhado"></span><span class="valor">R$ 9,90</span></li>
+              <li><span class="nome">Iced latte de caramelo</span><span class="pontilhado"></span><span class="valor">R$ 17,90</span></li>
+            </ul>
+            <span class="periodo-hora">Disponível das 14h às 20h</span>
+          </article>
+        </div>
+
+        <p class="intro central revela" style="--i:0;margin-top:30px">Preços e disponibilidade podem variar ao longo do dia. Consulte opções vegetarianas e sem lactose pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="sobre">
+      <div class="conteudo duas-colunas">
+        <div class="foto-experiencia revela" style="--i:0">
+          <img src="https://images.unsplash.com/photo-1752756992329-961db6366376?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Ambiente aconchegante de cafeteria com plantas e luz suave" width="1200" height="900" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="sobrescrito revela" style="--i:0">Um café de bairro</p>
+          <h2 class="revela" style="--i:1">Perto de casa, com clima de pausa</h2>
+          <p class="intro revela" style="--i:2">O Café Manacá nasceu para atender São Bernardo do Campo com uma experiência simples: ambiente acolhedor, atendimento próximo e produtos que combinam com diferentes momentos do dia.</p>
+          <ul class="lista-check revela" style="--i:3">
+            <li><span class="check">✓</span><span>Café especial moído e preparado na hora.</span></li>
+            <li><span class="check">✓</span><span>Cardápio enxuto para manter qualidade e agilidade.</span></li>
+            <li><span class="check">✓</span><span>Opção de pedido antecipado e retirada pelo WhatsApp.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa-graos" id="graos">
+      <div class="conteudo graos-conteudo">
+        <div class="graos-topo">
+          <p class="sobrescrito revela" style="--i:0">Grãos para levar</p>
+          <h2 class="revela" style="--i:1">Três perfis para preparar do seu jeito</h2>
+          <p class="graos-intro revela" style="--i:2">Todos os pacotes têm 250 g e podem ser enviados em grãos ou com moagem para prensa francesa, cafeteira italiana, filtro tradicional ou V60.</p>
+        </div>
+
+        <div class="graos-opcoes">
+          <article class="grao-card revela" style="--i:0">
+            <div class="grao-foto">
+              <img src="https://images.unsplash.com/photo-1705174974083-4c05fb0af8e2?auto=format&fit=crop&w=900&q=80" alt="Grãos de café apresentados em uma embalagem sobre a mesa" width="900" height="675" loading="lazy" decoding="async"></div>
+            <div class="grao-card-corpo">
+              <div class="grao-card-topo">
+                <div>
+                  <h3>Manacá Suave</h3>
+                  <span class="grao-origem">Sul de Minas</span>
+                </div>
+                <span class="grao-preco">R$ 39,90</span>
+              </div>
+              <p>Torra média-clara, corpo leve e finalização delicada para quem prefere uma xícara equilibrada.</p>
+              <div class="grao-detalhes"><span>Caramelo</span><span>Castanhas</span><span>Acidez suave</span></div>
+              <a class="btn btn-marca" href="https://wa.me/5511949651772?text=Ol%C3%A1!%20Quero%20pedir%20o%20caf%C3%A9%20Manac%C3%A1%20Suave%20de%20250%20g.%20Podem%20me%20informar%20as%20op%C3%A7%C3%B5es%20de%20moagem%3F" target="_blank" rel="noopener noreferrer">Pedir Manacá Suave</a>
+            </div>
+          </article>
+
+          <article class="grao-card revela" style="--i:1">
+            <div class="grao-foto">
+              <img src="https://images.unsplash.com/photo-1634250530142-9f100192b8c8?auto=format&fit=crop&w=900&q=80" alt="Grãos de café torrados dentro de um pacote aberto" width="900" height="675" loading="lazy" decoding="async"></div>
+            <div class="grao-card-corpo">
+              <div class="grao-card-topo">
+                <div>
+                  <h3>Mantiqueira Doce</h3>
+                  <span class="grao-origem">Serra da Mantiqueira</span>
+                </div>
+                <span class="grao-preco">R$ 44,90</span>
+              </div>
+              <p>Torra média, doçura marcante e aroma frutado, indicado para coados e métodos filtrados.</p>
+              <div class="grao-detalhes"><span>Chocolate</span><span>Frutas amarelas</span><span>Doce</span></div>
+              <a class="btn btn-marca" href="https://wa.me/5511949651772?text=Ol%C3%A1!%20Quero%20pedir%20o%20caf%C3%A9%20Mantiqueira%20Doce%20de%20250%20g.%20Podem%20me%20informar%20as%20op%C3%A7%C3%B5es%20de%20moagem%3F" target="_blank" rel="noopener noreferrer">Pedir Mantiqueira Doce</a>
+            </div>
+          </article>
+
+          <article class="grao-card revela" style="--i:2">
+            <div class="grao-foto">
+              <img src="https://images.unsplash.com/photo-1671225137978-aa9a19071b9a?auto=format&fit=crop&w=900&q=80" alt="Grãos de café de torra intensa em um saco de tecido" width="900" height="675" loading="lazy" decoding="async"></div>
+            <div class="grao-card-corpo">
+              <div class="grao-card-topo">
+                <div>
+                  <h3>Cerrado Intenso</h3>
+                  <span class="grao-origem">Cerrado Mineiro</span>
+                </div>
+                <span class="grao-preco">R$ 47,90</span>
+              </div>
+              <p>Torra média-escura, corpo alto e sabor persistente para espresso, moka e bebidas com leite.</p>
+              <div class="grao-detalhes"><span>Cacau</span><span>Rapadura</span><span>Corpo intenso</span></div>
+              <a class="btn btn-marca" href="https://wa.me/5511949651772?text=Ol%C3%A1!%20Quero%20pedir%20o%20caf%C3%A9%20Cerrado%20Intenso%20de%20250%20g.%20Podem%20me%20informar%20as%20op%C3%A7%C3%B5es%20de%20moagem%3F" target="_blank" rel="noopener noreferrer">Pedir Cerrado Intenso</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-suave">
+      <div class="conteudo">
+        <div class="central">
+          <p class="sobrescrito revela" style="--i:0">Por que escolher</p>
+          <h2 class="revela" style="--i:1">Uma experiência simples, local e bem cuidada</h2>
+        </div>
+        <div class="motivos">
+          <article class="motivo revela" style="--i:0"><span class="motivo-num">01</span><h3>Frescor durante o dia</h3><p>Os destaques mudam por horário, reduzindo espera e mantendo o preparo mais fresco.</p></article>
+          <article class="motivo revela" style="--i:1"><span class="motivo-num">02</span><h3>Escolha sem complicação</h3><p>Um cardápio organizado por momento do dia ajuda o cliente a decidir rapidamente.</p></article>
+          <article class="motivo revela" style="--i:2"><span class="motivo-num">03</span><h3>Conexão com a região</h3><p>Comunicação e atendimento pensados para moradores e trabalhadores de São Bernardo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="contato">
+      <div class="conteudo">
+        <p class="sobrescrito revela" style="--i:0">Passe para tomar um café</p>
+        <h2 class="revela" style="--i:1">Endereço, horários e pedidos</h2>
+        <div class="contato-grade">
+          <article class="contato-card revela" style="--i:0">
+            <h3><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Horários</h3>
+            <ul class="horarios">
+              <li><strong>Segunda a sexta</strong><span>7h às 20h</span></li>
+              <li><strong>Sábado</strong><span>8h às 20h</span></li>
+              <li><strong>Domingo</strong><span>8h às 15h</span></li>
+            </ul>
+          </article>
+
+          <article class="contato-card revela" style="--i:1">
+            <h3><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Onde estamos</h3>
+            <address>Alameda Manacá, 125 – Jardim do Mar<br>São Bernardo do Campo – SP</address>
+            <a class="btn btn-vazado" href="https://www.google.com/maps/search/?api=1&amp;query=Jardim+do+Mar+S%C3%A3o+Bernardo+do+Campo+SP" target="_blank" rel="noopener noreferrer">Ver a região no Google Maps</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao cta">
+      <div class="conteudo cta-grade">
+        <div class="revela" style="--i:0">
+          <p class="sobrescrito">Bateu vontade?</p>
+          <h2>Faça seu pedido pelo WhatsApp</h2>
+          <p>Envie os itens, confirme o horário e retire tudo fresquinho.</p>
+        </div>
+        <a class="btn btn-claro revela" style="--i:1" href="https://wa.me/5511949651772?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Caf%C3%A9%20Manac%C3%A1." target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="conteudo">
+      <div class="rodape-grade">
+        <div>
+          <span class="logo"><span class="logo-marca" aria-hidden="true">M</span>Café Manacá</span>
+          <p>Cafés especiais, brunch e doces artesanais com atendimento regional em São Bernardo do Campo.</p>
+        </div>
+        <div>
+          <p class="rodape-titulo">Contato</p>
+          <a href="https://wa.me/5511949651772?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Caf%C3%A9%20Manac%C3%A1." target="_blank" rel="noopener noreferrer">WhatsApp</a><br>
+        </div>
+        <nav aria-label="Atalhos do rodapé">
+          <p class="rodape-titulo">Atalhos</p>
+          <ul><li><a href="#destaques">Destaques</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul>
+        </nav>
+      </div>
+      <div class="rodape-base">
+        <p>&copy; 2026 Café Manacá. Todos os direitos reservados.</p>
+      </div>
+      <p class="creditos">Imagens ilustrativas do cardápio, ambiente e grãos: Unsplash.</p>
+    </div>
+  </footer>
+
+  <a class="zap-flutuante" href="https://wa.me/5511949651772?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Caf%C3%A9%20Manac%C3%A1." target="_blank" rel="noopener noreferrer" aria-label="Fazer pedido pelo WhatsApp">
+    <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+  </a>
+
+  <script>
+    (function(){
+      var body=document.body;
+      var topo=document.getElementById('topo');
+      var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      requestAnimationFrame(function(){requestAnimationFrame(function(){body.classList.add('carregado')})});
+
+      function atualizaTopo(){topo.classList.toggle('rolou',window.scrollY>16)}
+      atualizaTopo();
+      window.addEventListener('scroll',atualizaTopo,{passive:true});
+
+      var alvos=document.querySelectorAll('main .revela, footer .revela');
+      if(reduz||!('IntersectionObserver' in window)){
+        alvos.forEach(function(el){el.classList.add('visivel')});
+        return;
+      }
+      var obs=new IntersectionObserver(function(entradas,observador){
+        entradas.forEach(function(entrada){
+          if(entrada.isIntersecting){entrada.target.classList.add('visivel');observador.unobserve(entrada.target)}
+        });
+      },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+      alvos.forEach(function(el){if(!el.closest('.hero'))obs.observe(el)});
+    })();
+  </script>
+</body>
+</html>
